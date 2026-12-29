@@ -29,15 +29,14 @@ Only Din marks work as accepted.
 - [x] Tab icon and share preview
 - [x] Din says it is smooth on his iPhone, over Wi-Fi slowed to 10 Mbit (2026-12-29)
 
-## Phase 4: publish (live, waiting for Din)
+## Phase 4: publish (accepted by Din, 2026-12-29)
 
-- [ ] Din fixes the GitHub profile, or leaves it off for launch
 - [x] Mail to din@dins.dev arrives (seen in Gmail, 2026-12-29)
 - [x] Din says go, on Vercel (2026-12-29)
 - [x] Public GitHub repo with a README and MIT licence
 - [x] Deploy to Vercel (checked at vitae-flax.vercel.app)
-- [x] Point dineshd.cv at Vercel (live and checked, not yet accepted)
-- [ ] Check it on real mobile data and share the real link, once live
+- [x] Point dineshd.cv at Vercel, and redirect www to it
+- [x] Din checked it on real mobile data and shared the real link (2026-12-29)
 
 ## Done: the sketch
 
@@ -61,5 +60,6 @@ Only Din marks work as accepted.
 
 ## Later
 
+- [ ] Din updates his GitHub profile, which the page links to. It did not hold up the launch.
 - [ ] Shortlist projects for the page
 - [ ] Link dins.dev once its redesign is up

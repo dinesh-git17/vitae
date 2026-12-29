@@ -4,6 +4,8 @@ Newest first. `docs/TASKS.md` has the live status.
 
 ## 2026-12-29
 
+- Din tested the live site and accepted Phase 4. All four phases are done.
+  - Resume point: nothing is in progress. Ideas for later are in `docs/TASKS.md`.
 - Din said go: a public GitHub repo with an MIT licence, and Vercel with dineshd.cv instead of
   Cloudflare hosting. Phase 4 started.
   - `content/resume.yaml` is public now, so its raw notes and open questions moved to `private/`. No
@@ -21,8 +23,6 @@ Newest first. `docs/TASKS.md` has the live status.
     share tags are right.
   - www.dineshd.cv redirects to dineshd.cv, at Din's request. Vercel does the redirect, and
     Cloudflare has a CNAME for `www` to the same target, with the proxy off.
-  - Not tested: Din's iPhone on mobile data, and the preview in a real message.
-  - Resume point: Din checks those two and accepts Phase 4.
 - Paused before Phase 4 at Din's request. Phases 1 to 3 are accepted, and nothing is live or pushed.
   - Din said to keep everything as is, the GitHub link included. He will fix what needs fixing and
     come back before going live.
