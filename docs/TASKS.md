@@ -34,8 +34,9 @@ Only Din marks work as accepted.
 - [ ] Din fixes the GitHub profile, or leaves it off for launch
 - [x] Mail to din@dins.dev arrives (seen in Gmail, 2026-12-29)
 - [x] Din says go, on Vercel (2026-12-29)
-- [ ] Public GitHub repo with a README and MIT licence
-- [ ] Live on dineshd.cv
+- [x] Public GitHub repo with a README and MIT licence
+- [x] Deploy to Vercel (checked at vitae-flax.vercel.app)
+- [ ] Point dineshd.cv at Vercel, with one DNS record at Cloudflare
 - [ ] Check it on real mobile data and share the real link, once live
 
 ## Done: the sketch

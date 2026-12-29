@@ -12,6 +12,12 @@ Newest first. `docs/TASKS.md` has the live status.
   - The public history starts at one commit, because older ones hold those notes. The full history is
     on the local branch `drafts` on Din's Mac. Never push it.
   - Mail to din@dins.dev arrives.
+  - The repo is github.com/dinesh-git17/vitae, and the Vercel project is `vitae` in the team `dins-dev`.
+    Pushing does not publish. Build here, then run the deploy command in `AGENTS.md`.
+  - Evidence: all 357 deployed files match the build. No console errors, failed requests or sideways
+    scrolling in Chrome at desktop and phone sizes. A fresh clone builds and passes its tests.
+  - Resume point: at Cloudflare, add a CNAME for `@` to `7ea291221c2e7940.vercel-dns-017.com`, with
+    the proxy off. Then check dineshd.cv, the share preview and real mobile data.
 - Paused before Phase 4 at Din's request. Phases 1 to 3 are accepted, and nothing is live or pushed.
   - Din said to keep everything as is, the GitHub link included. He will fix what needs fixing and
     come back before going live.
