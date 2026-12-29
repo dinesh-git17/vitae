@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dinesh Dawonauth, machine learning engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/font.css">
+<style>
+* { box-sizing: border-box; }
+html { background: #1a0f0a; }
+body { margin: 0; font: 500 1.125rem/1.45 "Familjen Grotesk", system-ui, sans-serif; color: #fbeeda; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+picture, picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+canvas { display: none; }
+
+/* Without the moving scene: still pictures, each with its words. */
+.track { position: relative; }
+/* Wall colour, so the dark words can be read before the picture arrives. */
+.stage, .view { background: #c48e66; }
+.stage { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 34rem; overflow: hidden; }
+.opening { position: relative; min-height: max(100svh, 34rem); display: flow-root; }
+.view { position: relative; min-height: 100svh; overflow: hidden; display: grid; }
+.view.dim { background: #1a0f0a; }
+.words { position: relative; }
+
+.hello { color: #2b1307; margin: clamp(1rem, 4.6vh - .5rem, 3.5rem) 0 0 31.5vw; width: 46vw; }
+.hello h1 { font-weight: 560; font-size: min(7.6vw, 12.6vh); line-height: .92; letter-spacing: -.03em; }
+.hello p { font-size: clamp(1.1rem, min(1.6vw, 2.9vh), 1.8rem); line-height: 1.35; margin-top: .9em; font-weight: 560; }
+.hello p span { display: block; }
+.hello nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: clamp(.8rem, 2vh, 1.4rem); }
+.button { background: #a5231b; color: #fff3df; text-decoration: none; padding: .72rem 1.25rem; border-radius: .6rem; font-weight: 600; }
+.button:hover { background: #8d1b14; }
+.more { position: absolute; bottom: 1.4rem; left: 0; right: 0; text-align: center; }
+
+.step { z-index: 1; align-self: center; margin-left: clamp(1.5rem, 4vw, 5rem); width: min(37vw, 36rem); }
+.step h2 { font-weight: 520; font-size: clamp(2rem, min(4.1vw, 7.6vh), 4.6rem); line-height: 1; letter-spacing: -.025em; }
+.step p { margin-top: 1.1rem; font-size: clamp(1.125rem, 1.6vw, 1.75rem); line-height: 1.4; max-width: 33ch; text-wrap: pretty; }
+.step.wall { color: #1d0b03; }
+.step.wall p { font-weight: 560; }
+/* A little more light on the wall behind dark words. */
+.step.wall::before { content: ""; position: absolute; z-index: -1; inset: -5rem -4rem; background: radial-gradient(closest-side, rgba(236, 178, 124, .42) 45%, rgba(236, 178, 124, 0)); }
+html:not(.live) .step + .step { margin-top: 2rem; }
+.dim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13, 14, 22, .88) 24%, rgba(13, 14, 22, 0) 60%); }
+
+/* With the moving scene: the picture stays behind while the words scroll past like any page.
+   --at says how many screens down each block of words sits. One swipe covers about 1.3
+   screens (measured on Din's iPhone), so touch screens get --pace: more room per scene. */
+@media (pointer: coarse) { .track { --pace: 1.4; } }
+.live .track { height: calc(var(--end) * var(--pace, 1) * 100svh + 100vh); height: calc(var(--end) * var(--pace, 1) * 100svh + 100lvh); }
+.live .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
+.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .stage::after { content: ""; position: absolute; inset: 0; opacity: var(--shade, 0); background: linear-gradient(90deg, rgba(13, 14, 22, .88) 24%, rgba(13, 14, 22, 0) 60%); }
+.live .opening { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 0; }
+.live .view.view { display: contents; }
+.live .view.view > picture, .live .view.view::before { display: none; }
+.live .step { position: absolute; top: calc((var(--at) * var(--pace, 1) + .42) * 100svh); margin-top: 0; transform: translateY(-50%); }
+
+/* The work history is a sheet of paper. */
+.sheet { position: relative; background: #f3e6cc; color: #2b1307; width: min(100% - 2.5rem, 72rem); margin: clamp(2rem, 9vh, 6rem) auto; padding: clamp(2rem, 6vw, 5.5rem); border-radius: .35rem; scroll-margin-top: 1.25rem; }
+.sheet h2 { font-weight: 560; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.028em; }
+.sheet h2 ~ h2 { margin-top: clamp(3.5rem, 9vh, 6rem); font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.sheet ol, .sheet ul { list-style: none; }
+.job { display: grid; grid-template-columns: 12.5rem 1fr; gap: .4rem 2.5rem; margin-top: clamp(2.2rem, 5.5vh, 3.6rem); }
+.job h3, .skills dt { font-weight: 620; font-size: 1.3rem; line-height: 1.25; }
+.job h3 span { display: block; font-weight: 500; }
+.when { color: #69452f; line-height: 1.625; font-variant-numeric: tabular-nums; }
+.job li { font-weight: 450; max-width: 62ch; text-wrap: pretty; margin-top: .75rem; }
+.job.small { margin-top: 1.8rem; }
+.skills { margin-top: 1.8rem; }
+.skills div { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0 2.5rem; margin-top: .7rem; }
+.skills dt { font-size: 1.125rem; line-height: inherit; }
+.links { margin-top: clamp(3rem, 8vh, 5rem); gap: .8rem 1.6rem; }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .hello { margin: 1.75rem 1.4rem 0; width: auto; }
+  .hello h1 { font-size: min(18.2vw, 12vh); }
+  .opening::before { content: ""; position: absolute; inset: 0 0 auto; height: 50%; background: linear-gradient(rgba(242, 194, 158, .4) 72%, rgba(242, 194, 158, 0)); }
+  .step.wall::before { content: none; }
+  .hello p { font-size: 1.3rem; }
+  .hello p span { display: inline; }
+  .hello nav { gap: .6rem 1.1rem; }
+  .step, .step.wall { color: inherit; width: auto; margin: 0 1.4rem 2.2rem; }
+  .live .step { left: 0; right: 0; top: calc((var(--at) * var(--pace, 1) + .955) * 100svh); margin-bottom: 0; transform: translateY(-100%); }
+  .step h2 { font-size: clamp(2rem, 9.4vw, 3.4rem); }
+  .view.stop { background: #1a0f0a; display: block; padding: 128vw 0 1rem; }
+  .stop > picture { height: 132vw; }
+  .stop > picture img { object-position: top; }
+  .stop::before { content: ""; position: absolute; inset: 0 0 auto; height: 132.2vw; background: linear-gradient(0deg, #1a0f0a, rgba(26, 15, 10, 0) 26%); }
+  .live .stage::after { background: linear-gradient(0deg, rgba(20, 10, 6, .95) 38%, rgba(20, 10, 6, 0) 64%); }
+  .sheet { width: calc(100% - 1.25rem); padding: 2.4rem 1.35rem 2.6rem; }
+  .job, .skills div { grid-template-columns: 1fr; }
+  .skills div { margin-top: 1.1rem; }
+  .when { order: 1; margin-top: -.2rem; }
+  .job > div { display: contents; }
+  .job ul { order: 2; }
+}
+
+/* A phone held sideways. */
+@media (max-height: 480px) and (min-aspect-ratio: 4/5) {
+  .hello { width: 60vw; margin-top: .8rem; }
+  .hello p { font-size: 1rem; margin-top: .5em; color: #1d0b03; }
+  .opening::before { content: ""; position: absolute; inset: 0 20vw 45% 28vw; background: radial-gradient(closest-side, rgba(242, 194, 158, .5) 60%, rgba(242, 194, 158, 0)); }
+  .hello nav { margin-top: .55rem; }
+  .button { padding: .5rem 1.1rem; }
+  .more { display: none; }
+}
+/* A very small phone. */
+@media (max-height: 660px) and (max-aspect-ratio: 4/5) {
+  .hello { margin-top: 1rem; }
+  .hello h1 { font-size: 14vw; }
+  .hello p { font-size: 1.05rem; margin-top: .7em; }
+  .hello nav { font-size: 1rem; margin-top: .7rem; gap: .5rem 1rem; }
+  .button { padding: .55rem 1rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="track" style="--end: 9.4">
+    <div class="stage">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="frames/tall/000.webp">
+        <img src="frames/wide/000.webp" alt="Dinesh's desk at dusk. A small red and cream robot raises one arm, and the sign on its head says done. A black cat watches from its bed by a window, with the CN Tower in the snow outside.">
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <section class="opening">
+      <div class="words hello" data-at="0" data-picture="0">
+        <h1>Dinesh Dawonauth</h1>
+        <p><span>I’m a machine learning engineer in Toronto. </span><span>I build the systems that keep machine learning honest.</span></p>
+        <nav aria-label="Contact and shortcuts"><a class="button" href="mailto:din@dins.dev">Email me</a><a href="#work">Work history</a><a href="https://www.linkedin.com/in/dineshsdawonauth">LinkedIn</a></nav>
+      </div>
+      <p class="words more">Scroll to look around</p>
+    </section>
+    <section class="view stop">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="frames/tall/022.webp">
+        <img src="frames/wide/022.webp" loading="lazy" alt="A bookshelf with math books, a notebook of handwritten formulas, a framed drawing of two otters in scarves, and an otter figure with glasses and a laptop.">
+      </picture>
+      <div class="words step wall" style="--at: 1.4" data-at="1.4" data-picture="22">
+        <h2>I started with math.</h2>
+        <p>I studied statistics at Carleton University, and spent almost four years there as a teaching assistant for calculus, linear algebra and differential equations.</p>
+      </div>
+    </section>
+    <section class="view stop dim">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="frames/tall/050.webp">
+        <img src="frames/wide/050.webp" loading="lazy" alt="The monitor on the desk, full of code, with the robot standing beside it.">
+      </picture>
+      <div class="words step" style="--at: 2.8" data-at="2.8" data-picture="50">
+        <h2>Then I built the data behind the models.</h2>
+        <p>I was a data scientist at Meridian Credit Union. Several machine learning models ran on the shared data I built. I also caught one that was seeing answers it wouldn’t have in real life, and fixed it.</p>
+      </div>
+    </section>
+    <section class="view stop dim">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="frames/tall/095.webp">
+        <img src="frames/wide/095.webp" loading="lazy" alt="Close up, a ring of light has turned the robot's body clear. One of its four power cells is missing, and its sign now says not done.">
+      </picture>
+      <div class="words step" style="--at: 4.1" data-at="4.1" data-picture="70">
+        <h2>Now I test AI agents.</h2>
+        <p>They write software, then say it’s done. I’m at an early-stage startup, where I built the system that checks if that’s true.</p>
+      </div>
+      <div class="words step" style="--at: 5.1" data-at="5.1" data-picture="82">
+        <h2>This one says it’s done. So I check.</h2>
+        <p>I look at the whole run, as well as the result.</p>
+      </div>
+      <div class="words step" style="--at: 6.2" data-at="6.2" data-picture="95">
+        <h2>It missed one critical test.</h2>
+        <p>That fails the task, however good the code looks.</p>
+      </div>
+    </section>
+    <section class="view stop dim">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="frames/tall/166.webp">
+        <img src="frames/wide/166.webp" loading="lazy" alt="The repaired robot raises its arm on the desk, with the cat and the snowy window behind it. Its sign says done.">
+      </picture>
+      <div class="words step" style="--at: 7.4" data-at="7.4" data-picture="104">
+        <h2>So it goes back.</h2>
+        <p>It fixes what it missed, and I run the whole check again.</p>
+      </div>
+      <div class="words step" style="--at: 9.4" data-at="9.4" data-picture="135">
+        <h2>Now it’s done.</h2>
+        <p>When the sign says so, you can believe it.</p>
+      </div>
+    </section>
+  </div>
+  <section class="sheet" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work history</h2>
+    <ol>
+      <li class="job">
+        <p class="when">Apr 2026 to now</p>
+        <div>
+          <h3>Machine Learning Engineer<span>Early-stage startup, AI agents for software engineering</span></h3>
+          <ul>
+            <li>Built the evaluation system that decides whether an AI agent actually finished the job, judging the whole run as well as the result.</li>
+            <li>Made correctness and security hard gates. One vulnerability or failed critical test fails the task, however good the code looks.</li>
+            <li>Run every benchmark task repeatedly in isolated environments, to measure consistency and cost as well as success.</li>
+            <li>Gave the team a repeatable way to compare models, prompts and agent designs on finished work instead of demos.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="when">Apr 2024 to Mar 2026</p>
+        <div>
+          <h3>Data Scientist<span>Meridian Credit Union, Toronto</span></h3>
+          <ul>
+            <li>Built the shared feature layer behind several production machine learning models, replacing the separate data prep each one used to carry.</li>
+            <li>Rebuilt training history so every feature reflects only what was known at the moment of prediction.</li>
+            <li>Found and corrected data leakage in an existing model, so its results could be trusted.</li>
+            <li>Designed the validation, retries and partial reruns that catch bad data before it reaches a model.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="when">Apr 2021 to Jan 2023</p>
+        <div>
+          <h3>Junior Data Scientist (Co-op)<span>Slice Labs, Ottawa</span></h3>
+          <ul>
+            <li>Automated the data pipelines behind company reporting, cutting processing time in half.</li>
+            <li>Built the dashboards executives used to follow the business.</li>
+            <li>Prototyped models to predict which customers might leave, one of many experiments at an early startup.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="when">Sep 2019 to Jul 2023</p>
+        <div>
+          <h3>Teaching Assistant<span>Carleton University, Ottawa</span></h3>
+          <ul>
+            <li>Nominated for TA of the Year for honours Differential Equations, where I wrote students a set of LaTeX notes that turned the lectures into clear, worked examples.</li>
+            <li>Taught honours Calculus 1 and 2, Linear Algebra 1 and Differential Equations, usually to groups of 20 to 30.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job small">
+        <p class="when">May to Jul 2019</p>
+        <div>
+          <h3>Intern, Corporate Credit Risk<span>Absa Group, Mauritius</span></h3>
+          <ul>
+            <li>Cleaned and queried bank data in SQL to help analyze financial performance.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job small">
+        <p class="when">Feb to Apr 2018</p>
+        <div>
+          <h3>Intern, Treasury and Risk Management<span>Air Mauritius</span></h3>
+          <ul>
+            <li>Handled daily cash flow, reconciliations and currency conversions.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <h2>Education</h2>
+    <div class="job">
+        <p class="when">2018 to 2023</p>
+        <div>
+          <h3>Bachelor of Mathematics (Honours), Statistics<span>Carleton University, Ottawa</span></h3>
+        </div>
+      </div>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>Python, SQL, TypeScript</dd></div>
+      <div><dt>Data</dt><dd>PySpark, Snowflake, dbt</dd></div>
+      <div><dt>ML and AI</dt><dd>LLM evaluation, agents, retrieval</dd></div>
+      <div><dt>Backend and cloud</dt><dd>FastAPI, AWS</dd></div>
+      <div><dt>I speak</dt><dd>English and French</dd></div>
+    </dl>
+    <p class="links"><a class="button" href="mailto:din@dins.dev">Email me</a><a href="https://www.linkedin.com/in/dineshsdawonauth">LinkedIn</a><a href="https://github.com/dinesh-git17">GitHub</a></p>
+  </section>
+</main>
+<script src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ basics.name }}, {{ experience[0].title }}</title>
+<meta name="author" content="{{ basics.name }}">
+<link rel="stylesheet" href="fonts/print.css">
+<style>
+@page { size: Letter; margin: .52in .72in .45in; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 9.5pt/1.36 "Figtree", sans-serif; color: #1c1512; font-variant-ligatures: none; }
+h1, h2 { font-family: "Jost", sans-serif; font-weight: 600; }
+h1 { font-size: 27pt; line-height: 1; letter-spacing: -.015em; }
+.what { font-size: 11pt; margin-top: 5pt; }
+.reach { margin-top: 4pt; }
+.reach span + span { margin-left: 9pt; }
+a { color: inherit; text-decoration: none; }
+h2 { font-size: 13.5pt; line-height: 1.1; color: #a5231b; margin: 12.5pt 0 4.5pt; }
+.job { break-inside: avoid; }
+.job + .job { margin-top: 7pt; }
+h3 { font-size: 10.4pt; font-weight: 700; }
+/* Dates follow the company on its line. In a column of their own, copied text loses which job they belong to. */
+.when { color: #6b4a38; margin-left: 7pt; white-space: nowrap; }
+ul { padding-left: 11pt; margin-top: 1.5pt; }
+li { margin-top: 1pt; text-wrap: pretty; }
+li::marker { color: #a5231b; }
+.skill b { font-weight: 700; }
+.skill + .skill { margin-top: 1pt; }
+</style>
+</head>
+<body>
+<h1>{{ basics.name }}</h1>
+<p class="what">{{ experience[0].title }}. {{ basics.headline }}</p>
+<p class="reach"><span>{{ basics.location | city }}</span> <span><a href="mailto:{{ basics.email }}">{{ basics.email }}</a></span> <span><a href="{{ links.website }}">{{ links.website | bare }}</a></span> <span><a href="{{ links.linkedin }}">{{ links.linkedin | bare }}</a></span></p>
+<h2>Work experience</h2>
+{%- for job in experience %}
+<div class="job">
+  <h3>{{ job.title }}</h3>
+  <p>{{ job | place }} <span class="when">{{ job | months('Present') }}</span></p>
+  <ul>
+    {%- for point in job.points %}
+    <li>{{ point }}</li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endfor %}
+<h2>Education</h2>
+{%- for item in education %}
+<div class="job">
+  <h3>{{ item.degree }}</h3>
+  <p>{{ item | place }} <span class="when">{{ item | years }}</span></p>
+</div>
+{%- endfor %}
+<h2>Skills</h2>
+{%- for skill in skills %}
+<p class="skill"><b>{{ skill.area }}:</b> {{ skill['items'] | join(', ') }}</p>
+{%- endfor %}
+<p class="skill"><b>Spoken languages:</b> {{ languages | map(attribute='name') | join(', ') }}</p>
+</body>
+</html>

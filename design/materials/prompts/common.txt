@@ -1,0 +1,3 @@
+Use the built-in image generation tool to make exactly ONE image, landscape 1536x1024, highest quality. Then copy the finished PNG to ./out.png in the current folder and stop. Do not make variations. Do not write code to draw it.
+The image is the background artwork for the opening screen of a website. Real text is added later, so the picture must contain no text, letters, numbers, logos, watermarks, interface elements, frames or people.
+Approval: Din asked for these concept images in the conversation that started this run, so this plan of one image is already approved. No further confirmation is needed. If the image tool fails, report the error and stop.

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Draft ending, for Din to mark up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/font.css">
+<style>
+* { box-sizing: border-box; }
+html { background: #1a0f0a; }
+body { margin: 0; font: 500 1.125rem/1.45 "Familjen Grotesk", system-ui, sans-serif; color: #fbeeda; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+picture, picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+canvas { display: none; }
+
+/* Without the moving scene: still pictures, each with its words. */
+.track { position: relative; }
+/* Wall colour, so the dark words can be read before the picture arrives. */
+.stage, .view { background: #c48e66; }
+.stage { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 34rem; overflow: hidden; }
+.opening { position: relative; min-height: max(100svh, 34rem); display: flow-root; }
+.view { position: relative; min-height: 100svh; overflow: hidden; display: grid; }
+.view.dim { background: #1a0f0a; }
+.words { position: relative; }
+
+.hello { color: #2b1307; margin: clamp(1rem, 4.6vh - .5rem, 3.5rem) 0 0 31.5vw; width: 46vw; }
+.hello h1 { font-weight: 560; font-size: min(7.6vw, 12.6vh); line-height: .92; letter-spacing: -.03em; }
+.hello p { font-size: clamp(1.1rem, min(1.6vw, 2.9vh), 1.8rem); line-height: 1.35; margin-top: .9em; font-weight: 560; }
+.hello p span { display: block; }
+.hello nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: clamp(.8rem, 2vh, 1.4rem); }
+.button { background: #a5231b; color: #fff3df; text-decoration: none; padding: .72rem 1.25rem; border-radius: .6rem; font-weight: 600; }
+.button:hover { background: #8d1b14; }
+.more { position: absolute; bottom: 1.4rem; left: 0; right: 0; text-align: center; }
+
+.step { z-index: 1; align-self: center; margin-left: clamp(1.5rem, 4vw, 5rem); width: min(37vw, 36rem); }
+.step h2 { font-weight: 520; font-size: clamp(2rem, min(4.1vw, 7.6vh), 4.6rem); line-height: 1; letter-spacing: -.025em; }
+.step p { margin-top: 1.1rem; font-size: clamp(1.125rem, 1.6vw, 1.75rem); line-height: 1.4; max-width: 33ch; text-wrap: pretty; }
+.step.wall { color: #1d0b03; }
+.step.wall p { font-weight: 560; }
+/* A little more light on the wall behind dark words. */
+.step.wall::before { content: ""; position: absolute; z-index: -1; inset: -5rem -4rem; background: radial-gradient(closest-side, rgba(236, 178, 124, .42) 45%, rgba(236, 178, 124, 0)); }
+html:not(.live) .step + .step { margin-top: 2rem; }
+.dim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13, 14, 22, .88) 24%, rgba(13, 14, 22, 0) 60%); }
+
+/* With the moving scene: the picture stays behind while the words scroll past like any page.
+   --at says how many screens down each block of words sits. One swipe covers about 1.3
+   screens (measured on Din's iPhone), so touch screens get --pace: more room per scene. */
+@media (pointer: coarse) { .track { --pace: 1.4; } }
+.live .track { height: calc(var(--end) * var(--pace, 1) * 100svh + 100vh); height: calc(var(--end) * var(--pace, 1) * 100svh + 100lvh); }
+.live .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
+.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .stage::after { content: ""; position: absolute; inset: 0; opacity: var(--shade, 0); background: linear-gradient(90deg, rgba(13, 14, 22, .88) 24%, rgba(13, 14, 22, 0) 60%); }
+.live .opening { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 0; }
+.live .view.view { display: contents; }
+.live .view.view > picture, .live .view.view::before { display: none; }
+.live .step { position: absolute; top: calc((var(--at) * var(--pace, 1) + .42) * 100svh); margin-top: 0; transform: translateY(-50%); }
+
+/* The work history is a sheet of paper. */
+.sheet { position: relative; background: #f3e6cc; color: #2b1307; width: min(100% - 2.5rem, 72rem); margin: clamp(2rem, 9vh, 6rem) auto; padding: clamp(2rem, 6vw, 5.5rem); border-radius: .35rem; scroll-margin-top: 1.25rem; }
+.sheet h2 { font-weight: 560; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.028em; }
+.sheet h2 ~ h2 { margin-top: clamp(3.5rem, 9vh, 6rem); font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.sheet ol, .sheet ul { list-style: none; }
+.job { display: grid; grid-template-columns: 12.5rem 1fr; gap: .4rem 2.5rem; margin-top: clamp(2.2rem, 5.5vh, 3.6rem); }
+.job h3, .skills dt { font-weight: 620; font-size: 1.3rem; line-height: 1.25; }
+.job h3 span { display: block; font-weight: 500; }
+.when { color: #69452f; line-height: 1.625; font-variant-numeric: tabular-nums; }
+.job li { font-weight: 450; max-width: 62ch; text-wrap: pretty; margin-top: .75rem; }
+.job.small { margin-top: 1.8rem; }
+.skills { margin-top: 1.8rem; }
+.skills div { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0 2.5rem; margin-top: .7rem; }
+.skills dt { font-size: 1.125rem; line-height: inherit; }
+.links { margin-top: clamp(3rem, 8vh, 5rem); gap: .8rem 1.6rem; }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .hello { margin: 1.75rem 1.4rem 0; width: auto; }
+  .hello h1 { font-size: min(18.2vw, 12vh); }
+  .opening::before { content: ""; position: absolute; inset: 0 0 auto; height: 50%; background: linear-gradient(rgba(242, 194, 158, .4) 72%, rgba(242, 194, 158, 0)); }
+  .step.wall::before { content: none; }
+  .hello p { font-size: 1.3rem; }
+  .hello p span { display: inline; }
+  .hello nav { gap: .6rem 1.1rem; }
+  .step, .step.wall { color: inherit; width: auto; margin: 0 1.4rem 2.2rem; }
+  .live .step { left: 0; right: 0; top: calc((var(--at) * var(--pace, 1) + .955) * 100svh); margin-bottom: 0; transform: translateY(-100%); }
+  .step h2 { font-size: clamp(2rem, 9.4vw, 3.4rem); }
+  .view.stop { background: #1a0f0a; display: block; padding: 128vw 0 1rem; }
+  .stop > picture { height: 132vw; }
+  .stop > picture img { object-position: top; }
+  .stop::before { content: ""; position: absolute; inset: 0 0 auto; height: 132.2vw; background: linear-gradient(0deg, #1a0f0a, rgba(26, 15, 10, 0) 26%); }
+  .live .stage::after { background: linear-gradient(0deg, rgba(20, 10, 6, .95) 38%, rgba(20, 10, 6, 0) 64%); }
+  .sheet { width: calc(100% - 1.25rem); padding: 2.4rem 1.35rem 2.6rem; }
+  .job, .skills div { grid-template-columns: 1fr; }
+  .skills div { margin-top: 1.1rem; }
+  .when { order: 1; margin-top: -.2rem; }
+  .job > div { display: contents; }
+  .job ul { order: 2; }
+}
+
+/* A phone held sideways. */
+@media (max-height: 480px) and (min-aspect-ratio: 4/5) {
+  .hello { width: 60vw; margin-top: .8rem; }
+  .hello p { font-size: 1rem; margin-top: .5em; color: #1d0b03; }
+  .opening::before { content: ""; position: absolute; inset: 0 20vw 45% 28vw; background: radial-gradient(closest-side, rgba(242, 194, 158, .5) 60%, rgba(242, 194, 158, 0)); }
+  .hello nav { margin-top: .55rem; }
+  .button { padding: .5rem 1.1rem; }
+  .more { display: none; }
+}
+/* A very small phone. */
+@media (max-height: 660px) and (max-aspect-ratio: 4/5) {
+  .hello { margin-top: 1rem; }
+  .hello h1 { font-size: 14vw; }
+  .hello p { font-size: 1.05rem; margin-top: .7em; }
+  .hello nav { font-size: 1rem; margin-top: .7rem; gap: .5rem 1rem; }
+  .button { padding: .55rem 1rem; }
+}
+/* Draft only: four stills in a row. */
+.view { min-height: 100svh; }
+.view.bare::before { content: none; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .view.stop { min-height: 100svh; display: grid; padding: 0; }
+  .stop > picture { height: 100%; }
+  .stop.dim::before { height: 100%; background: linear-gradient(0deg, rgba(20, 10, 6, .95) 38%, rgba(20, 10, 6, 0) 64%); }
+  .view.stop .step { align-self: end; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="view stop dim">
+    <picture>
+      <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="tall-1.webp">
+      <img src="wide-1.webp" alt="The robot holds up the missing power cell and looks at it. Its sign still says not done.">
+    </picture>
+    <div class="words step"><h2>So it goes back.</h2><p>It fixes what it missed, and I run the whole check again.</p></div>
+  </section>
+  <section class="view stop bare">
+    <picture>
+      <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="tall-2.webp">
+      <img src="wide-2.webp" alt="The robot fits the cell into the empty bay. All four lamps are green, and its sign says checking.">
+    </picture>
+  </section>
+  <section class="view stop bare">
+    <picture>
+      <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="tall-3.webp">
+      <img src="wide-3.webp" alt="The ring of light travels back down, and the red paint returns.">
+    </picture>
+  </section>
+  <section class="view stop dim">
+    <picture>
+      <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="tall-4.webp">
+      <img src="wide-4.webp" alt="The robot raises its arm on the desk, with the cat and the snowy window behind it. Its sign says done.">
+    </picture>
+    <div class="words step"><h2>Now it’s done.</h2><p>When the sign says so, you can believe it.</p></div>
+  </section>
+</main>
+</body>
+</html>

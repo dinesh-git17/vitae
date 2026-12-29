@@ -1,0 +1,166 @@
+# Resume facts for dineshd.cv
+#
+# This is the single source of truth for the page, the PDF and the contact card.
+#
+# Rules
+# - Only facts Din has confirmed get published. No invented numbers.
+# - `points` hold the final wording. A job without any stops the build.
+# - This file is public too. Raw notes and open questions go in private/resume-source.yaml.
+# - No internal company figures, system names or model scores. The page and the PDF
+#   are both public. Those stay in private/, which git ignores.
+# - `shown_as` is the wording the page uses in place of the company name.
+# - No phone number, home address or immigration details in this file.
+
+meta:
+  status: approved by Din, 2026-12-28
+  last_updated: 2026-12-28
+
+basics:
+  name: Dinesh Dawonauth
+  location: Toronto, Ontario, Canada
+  email: din@dins.dev
+  headline: I build the systems that keep machine learning honest.
+
+# The words that scroll past the room. Approved by Din, 2026-12-29.
+story:
+  intro: I'm a machine learning engineer in Toronto.
+  math:
+    heading: I started with math.
+    text: >-
+      I studied statistics at Carleton University, and spent almost four years there as a
+      teaching assistant for calculus, linear algebra and differential equations.
+  data:
+    heading: Then I built the data behind the models.
+    text: >-
+      I was a data scientist at Meridian Credit Union. Several machine learning models ran on
+      the shared data I built. I also caught one that was seeing answers it wouldn't have in
+      real life, and fixed it.
+  agents:
+    heading: Now I test AI agents.
+    text: >-
+      They write software, then say it's done. I'm at an early-stage startup, where I built
+      the system that checks if that's true.
+  claim:
+    heading: This one says it's done. So I check.
+    text: I look at the whole run, as well as the result.
+  verdict:
+    heading: It missed one critical test.
+    text: That fails the task, however good the code looks.
+  repair:
+    heading: So it goes back.
+    text: It fixes what it missed, and I run the whole check again.
+  done:
+    heading: Now it's done.
+    text: When the sign says so, you can believe it.
+
+links:
+  website: https://dineshd.cv
+  linkedin: https://www.linkedin.com/in/dineshsdawonauth
+  github: https://github.com/dinesh-git17
+  portfolio: https://dins.dev  # not on the page until the dins.dev redesign is up
+
+experience:
+  - id: stealth
+    title: Machine Learning Engineer
+    company: Stealth Startup
+    shown_as: Early-stage startup, AI agents for software engineering
+    type: Permanent, full-time
+    location: Toronto, Ontario, Canada
+    mode: Remote
+    start: 2026-04
+    end: present
+    summary: An early-stage startup building AI agents for software engineering.
+    points:
+      - Built the evaluation system that decides whether an AI agent actually finished the job, judging the whole run as well as the result.
+      - Made correctness and security hard gates. One vulnerability or failed critical test fails the task, however good the code looks.
+      - Run every benchmark task repeatedly in isolated environments, to measure consistency and cost as well as success.
+      - Gave the team a repeatable way to compare models, prompts and agent designs on finished work instead of demos.
+
+  - id: meridian
+    title: Data Scientist
+    company: Meridian Credit Union
+    type: Permanent, full-time
+    location: Toronto, Ontario, Canada
+    start: 2024-04
+    end: 2026-03
+    points:
+      - Built the shared feature layer behind several production machine learning models, replacing the separate data prep each one used to carry.
+      - Rebuilt training history so every feature reflects only what was known at the moment of prediction.
+      - Found and corrected data leakage in an existing model, so its results could be trusted.
+      - Designed the validation, retries and partial reruns that catch bad data before it reaches a model.
+    tools:
+      - PySpark
+
+  - id: slice
+    title: Junior Data Scientist (Co-op)
+    company: Slice Labs
+    type: Internship
+    location: Ottawa, Ontario, Canada
+    mode: Remote
+    start: 2021-04
+    end: 2023-01
+    points:
+      - Automated the data pipelines behind company reporting, cutting processing time in half.
+      - Built the dashboards executives used to follow the business.
+      - Prototyped models to predict which customers might leave, one of many experiments at an early startup.
+
+  - id: carleton-ta
+    title: Teaching Assistant
+    company: Carleton University
+    type: Contract, part-time
+    location: Ottawa, Ontario, Canada
+    start: 2019-09
+    end: 2023-07
+    points:
+      - Nominated for TA of the Year for honours Differential Equations, where I wrote students a set of LaTeX notes that turned the lectures into clear, worked examples.
+      - Taught honours Calculus 1 and 2, Linear Algebra 1 and Differential Equations, usually to groups of 20 to 30.
+
+  - id: absa
+    title: Intern, Corporate Credit Risk
+    company: Absa Group
+    type: Internship
+    location: Mauritius
+    start: 2019-05
+    end: 2019-07
+    points:
+      - Cleaned and queried bank data in SQL to help analyze financial performance.
+    display: small
+
+  - id: air-mauritius
+    title: Intern, Treasury and Risk Management
+    company: Air Mauritius
+    type: Internship
+    location: Mauritius
+    start: 2018-02
+    end: 2018-04
+    points:
+      - Handled daily cash flow, reconciliations and currency conversions.
+    display: small
+
+education:
+  - school: Carleton University
+    location: Ottawa, Ontario, Canada
+    degree: Bachelor of Mathematics (Honours), Statistics
+    start: 2018
+    end: 2023-06
+
+projects:
+  # Launch without projects (Din, 2026-12-28). Shortlist later, then add a few.
+  items: []
+
+skills:
+  # Confirmed by Din, 2026-12-28.
+  - area: Languages
+    items: [Python, SQL, TypeScript]
+  - area: Data
+    items: [PySpark, Snowflake, dbt]
+  - area: ML and AI
+    items: [LLM evaluation, agents, retrieval]
+  - area: Backend and cloud
+    items: [FastAPI, AWS]
+
+languages:
+  - name: English
+    level: Native or bilingual
+  - name: French
+    level: Full professional

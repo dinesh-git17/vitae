@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinesh Dawonauth: Marble run</title>
+<style>
+{{fonts}}
+:root { --ink: #1c2430; --wall: #f6b91c; --space: clamp(1.25rem, 3.6vw, 4rem); }
+* { box-sizing: border-box; }
+html { background: var(--wall); }
+body { margin: 0; color: var(--ink); font: 460 1.0625rem/1.5 "Familjen Grotesk", system-ui, sans-serif; }
+a { color: inherit; }
+#run { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+section { min-height: 100svh; padding: var(--space); display: grid; }
+nav { display: flex; gap: 1.6rem; font-weight: 600; }
+nav a { text-decoration: none; padding: .4rem 0; } nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.open { grid-template-rows: auto 1fr; }
+.open > div { align-self: end; max-width: 46rem; }
+h1 { font: 640 clamp(3.4rem, 8.1vw, 9.6rem)/.86 "Bricolage Grotesque"; letter-spacing: -.035em; margin: 0 0 1.6rem -.04em; }
+.lead { font-size: clamp(1.3rem, 1.75vw, 1.75rem); line-height: 1.22; margin: 0 0 1.6rem; max-width: 25ch; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { appearance: none; border: 0; display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0 1.5rem; border-radius: 1.7rem; background: var(--ink); color: #fff3d6; font: 640 1.0625rem/1 "Familjen Grotesk"; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .16s cubic-bezier(.2,.8,.3,1); }
+.btn:hover { transform: translateY(-2px); } .btn:active { transform: translateY(2px) scale(.98); }
+.btn.drop { background: #d4321c; color: #fff; }
+.gate { min-height: 130svh; align-content: center; }
+.gate > div { max-width: 25rem; }
+.gate h2, .last h2 { font: 620 clamp(2.5rem, 4.9vw, 5rem)/.94 "Bricolage Grotesque"; letter-spacing: -.035em; margin: 0 0 1.2rem; text-wrap: balance; }
+.gate p, .last p { margin: 0 0 1rem; font-size: 1.16rem; } .gate .who { font-weight: 660; }
+.gate .btn { margin-top: .6rem; }
+.last { align-content: end; } .last > div { max-width: 34rem; }
+@media (max-width: 760px) {
+  nav { justify-content: space-between; gap: .8rem; }
+  .open .lead { margin-bottom: 1.1rem; font-size: 1.2rem; } h1 { margin-bottom: .9rem; font-size: clamp(3rem, 17vw, 5rem); }
+  .row .btn { flex: 1 1 9rem; padding: 0 1rem; }
+  .gate, .last { align-content: end; }
+  .gate > div { position: relative; }
+  .gate > div::before { content: ''; position: absolute; inset: -6rem calc(var(--space) * -1) calc(var(--space) * -1); background: linear-gradient(transparent, var(--wall) 5.5rem); z-index: -1; }
+  .gate p, .last p { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="run" aria-hidden="true"></canvas>
+<main>
+<section class="open" data-view="0">
+  <nav aria-label="Links"><a href="#work">Work</a><a href="https://www.linkedin.com/in/dineshsdawonauth">LinkedIn</a><a href="https://github.com/dinesh-git17">GitHub</a><a href="mailto:din@dins.dev">Email</a></nav>
+  <div>
+    <h1>Dinesh Dawonauth</h1>
+    <p class="lead">I build the systems that keep machine learning honest.</p>
+    <div class="row"><a class="btn" href="{{vcard}}" download="Dinesh-Dawonauth.vcf">Save my contact</a><button class="btn drop" type="button">Drop a marble</button></div>
+  </div>
+</section>
+<section class="gate" data-view="1" id="work"><div>
+  <h2>Bad data stops here</h2>
+  <p class="who">Data Scientist, Meridian Credit Union</p>
+  <p>I designed the validation, retries and partial reruns that catch bad data before it reaches a model. I also found and corrected data leakage in an existing model, so its results could be trusted.</p>
+  <button class="btn drop" type="button">Drop a big one</button>
+</div></section>
+<section class="gate" data-view="2"><div>
+  <h2>Shiny is not a pass</h2>
+  <p class="who">Machine Learning Engineer, stealth startup</p>
+  <p>I made correctness and security hard gates. One vulnerability or failed critical test fails the task, however good the code looks.</p>
+  <button class="btn drop" type="button">Drop a shiny one</button>
+</div></section>
+<section class="last" data-view="3"><div>
+  <h2>The rest you can trust</h2>
+  <p>If you want your machine learning to work like that, say hello.</p>
+  <div class="row"><a class="btn" href="{{vcard}}" download="Dinesh-Dawonauth.vcf">Save my contact</a><a class="btn drop" href="mailto:din@dins.dev">Email me</a></div>
+</div></section>
+</main>
+<script>{{file:marble-run.bundle.js}}</script>
+</body>
+</html>

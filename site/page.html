@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ basics.name }}, {{ experience[0].title | lower }}</title>
+<meta name="description" content="{{ story.intro }} {{ basics.headline }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="{{ links.website }}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ links.website }}/">
+<meta property="og:title" content="{{ basics.name }}, {{ experience[0].title | lower }}">
+<meta property="og:description" content="{{ story.intro }} {{ basics.headline }}">
+<meta property="og:image" content="{{ links.website }}/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A desk at dusk under a red streetcar sign that says {{ basics.name }}. A small red robot on the desk raises one arm.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="fonts/font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="#top">{{ basics.name }}</a>
+  <nav aria-label="Main"><a href="#story">Story</a><a href="#work">Work</a><a href="#skills">Skills</a></nav>
+  <a class="button" href="mailto:{{ basics.email }}">Email me</a>
+</header>
+<main>
+  <div class="track" style="--end: 11.4">
+    <div class="stage">
+      <picture>
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" type="image/avif" srcset="frames/tall/000.avif">
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" srcset="frames/tall/000.webp">
+        <source type="image/avif" srcset="frames/wide/000.avif">
+        <img src="frames/wide/000.webp" alt="Dinesh's desk at dusk, under a red streetcar sign with his name on it. A small red and cream robot raises one arm, and the sign on its head says done. A black cat watches from its bed by a window, with the CN Tower in the snow outside.">
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <section class="opening">
+      <div class="words hello">
+        <h1>{{ basics.name }}</h1>{# the sign in the picture shows it #}
+        <p><span>{{ story.intro }} </span><span>{{ basics.headline }}</span></p>
+      </div>
+      <p class="words more">Scroll to look around</p>
+    </section>
+    <div class="mark" id="story"></div>
+    <section class="view stop">
+      <picture>
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" type="image/avif" srcset="frames/tall/022.avif">
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" srcset="frames/tall/022.webp">
+        <source type="image/avif" srcset="frames/wide/022.avif">
+        <img src="frames/wide/022.webp" loading="lazy" alt="A bookshelf with math books, a notebook of handwritten formulas, a framed drawing of two otters in scarves, and an otter figure with glasses and a laptop.">
+      </picture>
+      <div class="words step wall" data-at="1.1 2" data-picture="19 25">
+        <h2>{{ story.math.heading }}</h2>
+        <p>{{ story.math.text }}</p>
+      </div>
+    </section>
+    <section class="view stop dim">
+      <picture>
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" type="image/avif" srcset="frames/tall/050.avif">
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" srcset="frames/tall/050.webp">
+        <source type="image/avif" srcset="frames/wide/050.avif">
+        <img src="frames/wide/050.webp" loading="lazy" alt="The monitor on the desk, full of code, with the robot standing beside it.">
+      </picture>
+      <div class="words step" data-at="3 3.85" data-picture="45 52">
+        <h2>{{ story.data.heading }}</h2>
+        <p>{{ story.data.text }}</p>
+      </div>
+    </section>
+    <section class="view stop dim">
+      <picture>
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" type="image/avif" srcset="frames/tall/095.avif">
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" srcset="frames/tall/095.webp">
+        <source type="image/avif" srcset="frames/wide/095.avif">
+        <img src="frames/wide/095.webp" loading="lazy" alt="Close up, a ring of light has turned the robot's body clear. One of its four power cells is missing, and its sign now says not done.">
+      </picture>
+      <div class="words step" data-at="4.65 5.4" data-picture="67 72">
+        <h2>{{ story.agents.heading }}</h2>
+        <p>{{ story.agents.text }}</p>
+      </div>
+      <div class="words step" data-at="5.85 6.85" data-picture="75 87">
+        <h2>{{ story.claim.heading }}</h2>
+        <p>{{ story.claim.text }}</p>
+      </div>
+      <div class="words step" data-at="7.3 8.1" data-picture="94 96">
+        <h2>{{ story.verdict.heading }}</h2>
+        <p>{{ story.verdict.text }}</p>
+      </div>
+    </section>
+    <section class="view stop dim">
+      <picture>
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" type="image/avif" srcset="frames/tall/166.avif">
+        <source media="(max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5)" srcset="frames/tall/166.webp">
+        <source type="image/avif" srcset="frames/wide/166.avif">
+        <img src="frames/wide/166.webp" loading="lazy" alt="The repaired robot raises its arm on the desk, with the cat and the snowy window behind it. Its sign says done.">
+      </picture>
+      <div class="words step" data-at="8.6 9.85" data-picture="101 118">
+        <h2>{{ story.repair.heading }}</h2>
+        <p>{{ story.repair.text }}</p>
+      </div>
+      <div class="words step" data-at="10.7 11.4" data-picture="133 135">
+        <h2>{{ story.done.heading }}</h2>
+        <p>{{ story.done.text }}</p>
+      </div>
+    </section>
+  </div>
+  <section class="sheet" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work history</h2>
+    <p class="take"><a href="{{ files.pdf }}">Resume as a one-page PDF</a></p>
+    <ol>
+      {%- for job in experience %}
+      <li class="job{{ ' small' if job.display == 'small' }}">
+        <p class="when">{{ job | months }}</p>
+        <div>
+          <h3>{{ job.title }}<span>{{ job | place }}</span></h3>
+          <ul>
+            {%- for point in job.points %}
+            <li>{{ point }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+    <h2>Education</h2>
+    {%- for item in education %}
+    <div class="job">
+      <p class="when">{{ item | years }}</p>
+      <div>
+        <h3>{{ item.degree }}<span>{{ item | place }}</span></h3>
+      </div>
+    </div>
+    {%- endfor %}
+    <h2 id="skills">Skills</h2>
+    <dl class="skills">
+      {%- for skill in skills %}
+      <div><dt>{{ skill.area }}</dt><dd>{{ skill['items'] | join(', ') }}</dd></div>
+      {%- endfor %}
+      <div><dt>I speak</dt><dd>{{ languages | map(attribute='name') | join(' and ') }}</dd></div>
+    </dl>
+    <p class="links"><a class="button" href="mailto:{{ basics.email }}">Email me</a><a href="{{ files.card }}">Save my contact</a><a href="{{ files.pdf }}">Resume (PDF)</a><a href="{{ links.linkedin }}">LinkedIn</a><a href="{{ links.github }}">GitHub</a></p>
+  </section>
+</main>
+<script src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Interview numbers and anything not for the public site
+private/
+
+.DS_Store
+
+# Local design checks
+.taste-skill/
+__pycache__/
+
+# Built by site/build.py
+site/dist/
+site/.cache/
+.venv/
+.pytest_cache/
+.ruff_cache/

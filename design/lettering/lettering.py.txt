@@ -1,0 +1,44 @@
+# ---- lettering trials
+TTF = str(HERE.parent / "ttf") + "/"
+
+
+def letters(body, font, size, material, loc, depth=0.0, round_=0.0, align="LEFT", space=1.0, line=0.95, rot=(math.pi / 2, 0, 0), parent=None, fit=None):
+    cu = bpy.data.curves.new("name", "FONT")
+    cu.font = bpy.data.fonts.load(TTF + font + ".ttf", check_existing=True)
+    cu.body, cu.size, cu.align_x, cu.space_character, cu.space_line = body, size, align, space, line
+    cu.extrude, cu.bevel_depth, cu.bevel_resolution = depth / 2, round_, 3
+    o = add(bpy.data.objects.new("name", cu), material, parent)
+    o.location, o.rotation_euler = loc, rot
+    if fit:
+        bpy.context.view_layer.update()
+        o.scale = (fit / o.dimensions.x,) * 3
+        bpy.context.view_layer.update()
+        print("LETTERS", body.replace(chr(10), "/"), [round(v, 2) for v in o.dimensions])
+    return o
+
+
+if A.name == "sign":
+    red_, cream_, glass = mat("sign red", RED, 0.3, coat=0.6), mat("sign cream", CREAM, 0.35, coat=0.5), mat("sign glass", "#14161b", 0.5 if PHONE else 0.14, coat=0.0 if PHONE else 1)
+    lit = mat("name light", "#ffd9a0", 0.5, emit=3.0)
+    W, H, at, lines = (9.9, 4.1, (6.1, -0.5, 20.0), ["DINESH", "DAWONAUTH"]) if PHONE else (14.2, 2.85, (3.75, -0.5, 18.4), ["DINESH DAWONAUTH"])
+    g = group(at)
+    box((W, 0.9, H), (0, 0, 0), red_, 0.62, parent=g, seg=12)
+    box((W + 0.05, 0.94, 0.17), (0, 0, -H / 2 + 0.44), cream_, 0.07, parent=g, seg=4)
+    box((W - 0.95, 0.3, H - 1.32), (0, -0.4, 0.17), mat("sign rim", "#d6d3cc", 0.2, 1), 0.2, parent=g)
+    box((W - 1.1, 0.3, H - 1.47), (0, -0.42, 0.17), glass, 0.16, parent=g)
+    if PHONE:
+        letters("DINESH", "jost600", 1, lit, (0, -0.59, 0.42), 0.02, align="CENTER", space=1.05, fit=4.2, parent=g)
+        letters("DAWONAUTH", "jost600", 1, lit, (0, -0.59, -0.76), 0.02, align="CENTER", space=1.05, fit=7.4, parent=g)
+    else:
+        letters("DINESH DAWONAUTH", "jost600", 1, lit, (0, -0.59, -0.31), 0.02, align="CENTER", space=1.05, fit=W - 2.3, parent=g)
+    for x in (-W / 2 + 1.6, W / 2 - 1.6):  # two brass arms hold it off the wall
+        cyl(0.13, 0.55, (x, 0.18, H / 2 + 0.12), BRASS, parent=g)
+        ball(0.19, (x, 0.18, H / 2 + 0.42), BRASS, parent=g)
+elif A.name == "paint":
+    paint = mat("wall paint", "#8e1d16", 0.85, bump=0.25, bump_scale=3)
+    if PHONE:
+        letters("DINESH", "anybodycond", 1, paint, (1.15, -0.012, 20.25), 0.01, fit=6.3)
+        letters("DAWONAUTH", "anybodycond", 1, paint, (1.15, -0.012, 18.15), 0.01, fit=9.6)
+    else:
+        letters("DINESH", "anybodycond", 1, paint, (-4.15, -0.012, 17.6), 0.01, fit=9.7)
+        letters("DAWONAUTH", "anybodycond", 1, paint, (-4.15, -0.012, 14.6), 0.01, fit=15.2)

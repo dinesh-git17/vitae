@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solution curves, three materials</title>
+<meta name="claude:search" content="Three animated opening screens for a personal resume website, shown one at a time with a switcher. A silk and brass string model whose threads you pluck, a windblown meadow, and marbled paper where a tap draws a gold line.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-rows: 1fr auto; background: #17191c; color: #f4f4f2; font: 560 1rem/1.2 system-ui, sans-serif; overflow: hidden; }
+iframe { width: 100%; height: 100%; border: 0; display: block; background: #17191c; }
+nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .35rem .35rem calc(.35rem + env(safe-area-inset-bottom)); gap: .35rem; }
+nav a { color: inherit; text-decoration: none; min-height: 2.75rem; display: grid; place-items: center; border-radius: .5rem; text-align: center; }
+nav a:hover { background: #2a2d32; }
+nav a[aria-current] { background: #f4f4f2; color: #17191c; }
+:focus-visible { outline: 3px solid #7db4ff; outline-offset: -3px; }
+</style>
+</head>
+<body>
+<iframe id="view" title="Design direction"></iframe>
+<nav aria-label="Directions"><a href="#silk">Silk and brass</a><a href="#wind">Wind field</a><a href="#ink">Ink on water</a></nav>
+<script>
+{
+  const links = [...document.querySelectorAll('nav a')], view = document.querySelector('#view');
+  const show = () => {
+    const on = links.find(a => a.hash === location.hash) || links[0];
+    links.forEach(a => a === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    view.title = on.textContent; view.src = on.hash.slice(1) + '.html';
+  };
+  addEventListener('hashchange', show); show();
+}
+</script>
+</body>
+</html>

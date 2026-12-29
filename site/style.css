@@ -1,0 +1,154 @@
+* { box-sizing: border-box; }
+html { background: #1a0f0a; }
+body { margin: 0; font: 450 1.125rem/1.5 "Figtree", system-ui, sans-serif; color: #fbeeda; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+picture, picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+canvas { display: none; }
+
+/* Without the moving scene: still pictures, each with its words. */
+.track { position: relative; }
+/* Wall colour, so the dark words can be read before the picture arrives. */
+.stage, .view { background: #c48e66; }
+.stage { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 34rem; overflow: hidden; }
+.opening { position: relative; min-height: max(100svh, 34rem); display: flow-root; }
+.view { position: relative; min-height: 100svh; overflow: hidden; display: grid; }
+.view.dim { background: #1a0f0a; }
+.words { position: relative; }
+
+/* The bar: a dark sign plate that reads over the wall, the dim room and the paper alike. */
+.bar { position: fixed; z-index: 5; inset: .9rem clamp(1rem, 2.5vw, 2.25rem) auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font: 500 1.0625rem/1.3 "Jost", system-ui, sans-serif; color: #fbeeda; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.bar a { text-decoration: none; }
+.bar nav, .bar .name { background: #1c120d; border-radius: .8rem; }
+.bar nav { grid-column: 2; display: flex; gap: .2rem; padding: .28rem; }
+.bar nav a { padding: .42rem 1.15rem; border-radius: .55rem; transition: background-color .25s; }
+.bar nav a:hover { background: #38271d; }
+.bar nav a[aria-current] { background: #f0e2c4; color: #1c120d; }
+.bar .name { grid-column: 1; grid-row: 1; justify-self: start; padding: .7rem 1.1rem; font-weight: 600; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.past .bar .name { opacity: 1; visibility: visible; }
+.bar .button { grid-column: 3; justify-self: end; padding: .7rem 1.25rem; border-radius: .8rem; }
+.button { background: #a5231b; color: #fff3df; text-decoration: none; padding: .72rem 1.25rem; border-radius: .8rem; font-family: "Jost", system-ui, sans-serif; font-weight: 600; }
+.button:hover { background: #8d1b14; }
+
+/* Where the picture sits on the screen, so the words line up with the sign in it. */
+.opening { --w: max(100vw, 100svh / .6); --x: calc(50vw - var(--w) / 2); --y: calc((100svh - var(--w) * .6) * .15); }
+.live .opening { --w: max(100vw, 100lvh / .6); --y: calc((100lvh - var(--w) * .6) * .15); }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hello.hello { position: absolute; left: calc(var(--x) + var(--w) * .32); top: calc(var(--y) + var(--w) * .2315); color: #0f0400; }
+.hello span { display: block; font-weight: 560; font-size: max(.875rem, var(--w) * .0142); line-height: 1.3; }
+.hello span + span { font-family: "Jost", system-ui, sans-serif; font-weight: 600; font-size: max(1rem, var(--w) * .0183); line-height: 1.3; }
+.more { position: absolute; bottom: 1.4rem; left: 0; right: 0; text-align: center; font-weight: 550; }
+
+.step { z-index: 1; align-self: center; margin-left: clamp(1.5rem, 4vw, 5rem); width: min(42vw, 44rem); }
+.step h2, .sheet h2 { font-family: "Jost", system-ui, sans-serif; font-weight: 600; letter-spacing: -.022em; }
+.step h2 { font-size: clamp(2.4rem, min(5.3vw, 10vh), 6rem); line-height: .98; }
+.step p { margin-top: 1.4rem; font-size: clamp(1.125rem, 1.42vw, 1.5rem); max-width: 36ch; text-wrap: pretty; }
+.step.wall { color: #0f0400; }
+.step.wall p { font-weight: 530; }
+html:not(.live) .step + .step { margin-top: 2rem; }
+.dim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13, 14, 22, .88) 24%, rgba(13, 14, 22, 0) 60%); }
+
+/* With the moving scene: the room and the words both hold still on the screen while the page
+   scrolls under them. scene.js brings each block of words in and out. One swipe covers about
+   1.3 screens (measured on Din's iPhone), so touch screens get --pace: more room per scene. */
+@media (pointer: coarse) { .track { --pace: 1.4; } }
+.live .track { display: grid; grid-template: 100% / 100%; height: calc(var(--end) * var(--pace, 1) * 100svh + 100vh); height: calc(var(--end) * var(--pace, 1) * 100svh + 100lvh); }
+.live .track > * { grid-area: 1 / 1; position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
+.live .track > .opening { height: 100svh; }
+.live .track > .mark { position: static; height: 0; margin-top: calc(1.3 * var(--pace, 1) * 100svh); }
+.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .stage::after { content: ""; position: absolute; inset: 0; opacity: var(--shade, 0); background: linear-gradient(90deg, rgba(13, 14, 22, .88) 24%, rgba(13, 14, 22, 0) 60%); }
+.live .view.view { display: block; background: none; padding: 0; pointer-events: none; }
+.live .view.view > picture, .live .view.view::before { display: none; }
+.live .step { position: absolute; top: 44svh; margin-top: 0; transform: translateY(-50%); opacity: 0; }
+.live .step.wall { top: 39svh; }  /* where the wall is brightest */
+
+/* The work history is a sheet of paper. */
+.sheet { position: relative; background: #f3e6cc; color: #2b1307; width: min(100% - 2.5rem, 72rem); margin: clamp(2rem, 9vh, 6rem) auto; padding: clamp(2rem, 6vw, 5.5rem); border-radius: .35rem; scroll-margin-top: 5.2rem; }
+#skills { scroll-margin-top: 6rem; }
+.sheet h2 { font-size: clamp(2.5rem, 5.4vw, 4.8rem); line-height: 1; }
+.sheet h2 ~ h2 { margin-top: clamp(3.5rem, 9vh, 6rem); font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.take { margin-top: 1.1rem; }
+.sheet ol, .sheet ul { list-style: none; }
+.job { display: grid; grid-template-columns: 12.5rem 1fr; gap: .4rem 2.5rem; margin-top: clamp(2.2rem, 5.5vh, 3.6rem); }
+.job h3, .skills dt { font-weight: 680; font-size: 1.3rem; line-height: 1.25; }
+.job h3 span { display: block; font-weight: 500; }
+.when { color: #69452f; line-height: 1.625; font-variant-numeric: tabular-nums; }
+.job li { max-width: 62ch; text-wrap: pretty; margin-top: .75rem; }
+.job.small { margin-top: 1.8rem; }
+.skills { margin-top: 1.8rem; }
+.skills div { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0 2.5rem; margin-top: .7rem; }
+.skills dt { font-size: 1.125rem; line-height: inherit; }
+.links { display: flex; flex-wrap: wrap; align-items: center; margin-top: clamp(3rem, 8vh, 5rem); gap: .8rem 1.6rem; }
+
+@media (max-width: 760px) and (max-aspect-ratio: 1), (max-aspect-ratio: 4/5) {
+  .bar { grid-template-columns: 1fr auto; }
+  .bar nav { grid-column: 1; justify-self: start; }
+  .bar nav a { padding: .42rem .85rem; }
+  .bar .button { grid-column: 2; padding: .7rem 1.05rem; }
+  .bar .name { display: none; }
+  @media (min-width: 600px), (max-height: 660px) { .more { display: none; } }
+  .opening { --w: max(100vw, 100svh / 1.95); --y: calc((100svh - var(--w) * 1.95) * .15); }
+  .live .opening { --w: max(100vw, 100lvh / 1.95); --y: calc((100lvh - var(--w) * 1.95) * .15); }
+  .hello.hello { left: calc(var(--x) + var(--w) * .062); right: 1rem; top: calc(var(--y) + var(--w) * .692); }
+  .hello span { font-size: max(.95rem, var(--w) * .038); }
+  .hello span + span { font-size: max(1.35rem, var(--w) * .058); line-height: 1.17; }
+  .step, .step.wall { color: inherit; width: auto; margin: 0 1.4rem 2.2rem; }
+  .live .step, .live .step.wall { left: 0; right: 0; top: calc(100svh - 2.6rem); margin-bottom: 0; transform: translateY(-100%); }
+  .step h2 { font-size: clamp(2.3rem, 11vw, 3.8rem); }
+  .view.stop { background: #1a0f0a; display: block; padding: 128vw 0 1rem; }
+  .stop > picture { height: 132vw; }
+  .stop > picture img { object-position: top; }
+  .stop::before { content: ""; position: absolute; inset: 0 0 auto; height: 132.2vw; background: linear-gradient(0deg, #1a0f0a, rgba(26, 15, 10, 0) 26%); }
+  .live .stage::after { background: linear-gradient(0deg, rgba(20, 10, 6, .95) calc(100lvh - 100svh + var(--high, 0px) + 2.6rem), rgba(20, 10, 6, 0) calc(100lvh - 100svh + var(--high, 0px) + 2.6rem + 24svh)); }
+  .sheet { width: calc(100% - 1.25rem); padding: 2.4rem 1.35rem 2.6rem; }
+  .job, .skills div { grid-template-columns: 1fr; }
+  .skills div { margin-top: 1.1rem; }
+  .when { order: 1; margin-top: -.2rem; }
+  .job > div { display: contents; }
+  .job ul { order: 2; }
+}
+
+/* iPhone, Safari 27 and later: the room runs behind the clock and the toolbar. Safari never draws
+   sticky things there, so scene.js copies the picture's edges into two strips behind the scene. An
+   animation tied to the scroll holds those still. It slips for a frame when the toolbar shrinks,
+   which is why the scene itself stays sticky. Safari fills the strips' space if the sticky box has a
+   colour, so it has none. Nothing can be drawn above the very top of the page, so there the picture
+   fades into the page's own colour. */
+.edge { display: none; }
+.bleed:not(.past) { background: #c0855a; }
+.bleed .stage { background: none; }  /* sideways too, or Safari remembers the colour */
+@media (orientation: portrait) {
+  .bleed .track { --above: 62px; --below: 58px; --spare: 16px; }
+  .bleed .track::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 5.5rem; background: linear-gradient(#c0855a, rgba(192, 133, 90, 0)); }
+  .bleed .stage::after { display: none; }  /* scene.js draws the shade instead */
+  .bleed .stage picture { height: calc(100% + var(--below)); }
+  .bleed .stage canvas { top: calc(-1 * var(--above)); height: calc(100% + var(--above) + var(--below)); }
+  .bleed .track > .edge { display: block; position: absolute; left: 0; width: 100%; top: calc(-1 * var(--above)); height: calc(var(--above) + var(--spare)); --run: calc(var(--end) * var(--pace, 1) * 100svh + 100lvh); animation: hold linear both; animation-timeline: scroll(root); animation-range: 0px var(--run); }
+  .bleed .track > .edge + .edge { --run: calc(var(--end) * var(--pace, 1) * 100svh); top: calc(100svh - var(--spare)); height: calc(100lvh - 100svh + var(--below) + var(--spare)); }
+  .bleed .opening { --tall: calc(100lvh + var(--below)); --w: max(100vw, var(--tall) / 1.95); --y: calc((var(--tall) - var(--w) * 1.95) * .15); }
+}
+@keyframes hold { to { transform: translateY(var(--run)); } }
+
+@media (max-height: 700px) and (min-aspect-ratio: 4/5) { .more { display: none; } }
+/* A phone held sideways. */
+@media (max-height: 480px) and (min-aspect-ratio: 4/5) {
+  .bar { top: .5rem; font-size: 1rem; }
+  .bar nav a { padding: .25rem .9rem; }
+  .bar .name, .bar .button { padding: .5rem 1rem; }
+  .step p { margin-top: .8rem; font-size: 1rem; }
+  .hello span + span { font-size: max(.84rem, var(--w) * .0183); }
+  .step h2 { font-size: max(2rem, 4.4vw); }
+  .step.wall { width: 35vw; }  /* clear of the vine */
+  .step.wall h2 { font-size: max(1.8rem, 4.2vw); }
+  .live .step, .live .step.wall { top: 54svh; }
+}
+/* A very small phone. */
+@media (max-height: 660px) and (max-aspect-ratio: 4/5) {
+  .hello.hello { top: calc(var(--y) + var(--w) * .71); }
+  .hello span { font-size: .875rem; }
+  .step h2 { font-size: 2.1rem; }
+  .step p { margin-top: .9rem; font-size: 1.0625rem; }
+}
