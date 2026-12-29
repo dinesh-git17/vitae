@@ -29,14 +29,14 @@ Only Din marks work as accepted.
 - [x] Tab icon and share preview
 - [x] Din says it is smooth on his iPhone, over Wi-Fi slowed to 10 Mbit (2026-12-29)
 
-## Phase 4: publish (in progress)
+## Phase 4: publish (live, waiting for Din)
 
 - [ ] Din fixes the GitHub profile, or leaves it off for launch
 - [x] Mail to din@dins.dev arrives (seen in Gmail, 2026-12-29)
 - [x] Din says go, on Vercel (2026-12-29)
 - [x] Public GitHub repo with a README and MIT licence
 - [x] Deploy to Vercel (checked at vitae-flax.vercel.app)
-- [ ] Point dineshd.cv at Vercel, with one DNS record at Cloudflare
+- [x] Point dineshd.cv at Vercel (live and checked, not yet accepted)
 - [ ] Check it on real mobile data and share the real link, once live
 
 ## Done: the sketch

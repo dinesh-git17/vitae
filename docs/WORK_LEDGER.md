@@ -16,8 +16,12 @@ Newest first. `docs/TASKS.md` has the live status.
     Pushing does not publish. Build here, then run the deploy command in `AGENTS.md`.
   - Evidence: all 357 deployed files match the build. No console errors, failed requests or sideways
     scrolling in Chrome at desktop and phone sizes. A fresh clone builds and passes its tests.
-  - Resume point: at Cloudflare, add a CNAME for `@` to `7ea291221c2e7940.vercel-dns-017.com`, with
-    the proxy off. Then check dineshd.cv, the share preview and real mobile data.
+  - dineshd.cv is live. At Cloudflare it is a CNAME for `@` to `7ea291221c2e7940.vercel-dns-017.com`,
+    with the proxy off. The same checks pass there, HTTP redirects to HTTPS, and the PDF, card and
+    share tags are right.
+  - Not tested: Din's iPhone on mobile data, and the preview in a real message. www.dineshd.cv has no
+    record, so it does not load.
+  - Resume point: Din checks those two and accepts Phase 4.
 - Paused before Phase 4 at Din's request. Phases 1 to 3 are accepted, and nothing is live or pushed.
   - Din said to keep everything as is, the GitHub link included. He will fix what needs fixing and
     come back before going live.
